@@ -1385,7 +1385,7 @@ section,.featured-project { scroll-margin-top: 0; }
 .stack-card > ul { grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: 3px 12px; }
 .stack-card li { align-items: center; gap: 7px; padding: 4px 0; font-size: 15px; line-height: 1.45; }
 .tech-logo { width: 18px; height: 18px; flex-basis: 18px; }
-.tech-family { grid-column: 1 / -1; display: grid !important; grid-template-columns: 20px minmax(0,1fr); grid-template-rows: auto auto; align-items: center; gap: 0 8px !important; padding-block: 5px !important; }
+.tech-family { grid-column: auto; display: grid !important; grid-template-columns: 20px minmax(0,1fr); grid-template-rows: auto auto; align-items: center; gap: 0 8px !important; padding-block: 5px !important; }
 .tech-family .tech-logo { grid-column: 1; grid-row: 1 / span 2; }
 .tech-family .tech-name { grid-column: 2; grid-row: 1; font-weight: 500; }
 .tech-family .tech-detail { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 13px; line-height: 1.45; }
@@ -1485,7 +1485,7 @@ body.en .stack-map-trail { transform: scaleX(-1); }
 .stack-tools > li:nth-child(even) { --tech-tile: #fff2d8; --tech-mark-ink: #8e641f; }
 .tech-mark { display: grid; flex: 0 0 32px; width: 32px; height: 32px; place-items: center; border: 1px solid #3c1d5508; border-radius: 9px; background: var(--tech-tile,#f1e8f4); }
 .tech-logo { display: block; width: 18px; height: 18px; background-color: var(--tech-mark-ink,#6a3a91); -webkit-mask-image: var(--tech-logo); mask-image: var(--tech-logo); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
-.stack-tools > .tech-family { grid-column: 1 / -1; display: grid; grid-template-columns: 32px minmax(0,1fr); grid-template-rows: auto auto; align-items: center; gap: 0 8px; padding-block: 4px; }
+.stack-tools > .tech-family { grid-column: auto; display: grid; grid-template-columns: 32px minmax(0,1fr); grid-template-rows: auto auto; align-items: center; gap: 0 8px; padding-block: 4px; }
 .tech-family .tech-mark { grid-column: 1; grid-row: 1 / span 2; }
 .tech-family .tech-name { grid-column: 2; grid-row: 1; font-weight: 500; }
 .tech-family .tech-detail { grid-column: 2; grid-row: 2; color: var(--muted); font-size: 12px; line-height: 1.4; }
@@ -1505,7 +1505,7 @@ body.en .stack-map-trail { transform: scaleX(-1); }
   .stack-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
   .stack-map-trail { display: none; }
   .stack-card.stack-card-design,.stack-card.stack-card-backend,.stack-card.stack-card-data,.stack-card.stack-card-testing { grid-column: span 1; }
-  .stack-card.stack-card-frontend,.stack-card.stack-card-practices { grid-column: 1 / -1; }
+  .stack-card.stack-card-frontend,.stack-card.stack-card-practices { grid-column: auto; }
   .stack-card-frontend > ul.stack-tools,.stack-card-backend > ul.stack-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 600px) {
@@ -1692,16 +1692,16 @@ html.intro-pending .intro-splash {
 
 /* Daftara project presentation */
 .project-grid .daftara-card {
-  grid-column: 1 / -1;
+  grid-column: auto;
   order: -1;
 }
 .daftara-artwork {
   position: relative;
   width: 100%;
-  aspect-ratio: 1428 / 885;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 18px;
-  background: #ebe3d5;
+  background: #ebe3d5 url("img/daftara-paper-texture.webp") center / cover no-repeat;
   isolation: isolate;
 }
 .daftara-artwork > img {
@@ -1717,7 +1717,7 @@ html.intro-pending .intro-splash {
   right: 0;
   display: grid;
   place-items: center;
-  background: #ebe3d5;
+  background: #ebe3d5 url("img/daftara-paper-texture.webp") center / cover no-repeat;
 }
 .daftara-brand-overlay img {
   width: min(52%, 230px);
