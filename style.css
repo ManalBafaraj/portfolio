@@ -1813,3 +1813,7 @@ html.intro-pending .intro-splash {
   #experience .log-entry.log-primary:not(.field-entry) .training-tasks p { font-size: 13px; line-height: 1.6; }
   #experience .log-entry.log-primary:not(.field-entry) .log-result { font-size: 12px; }
 }
+
+
+/* Daftara artwork: match the portfolio palette and remove the paper rim. */
+.daftara-artwork { padding: 0; background: #eee3f0; }
