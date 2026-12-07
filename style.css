@@ -1727,3 +1727,75 @@ html.intro-pending .intro-splash {
 .daftara-copy {
   padding-block: clamp(18px, 2.5vw, 30px);
 }
+
+
+/* Compact project highlights and turn the first two journey entries into paired notes. */
+#featured {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+#featured > .section-heading { grid-column: 1 / -1; margin-bottom: 2px; }
+#featured .featured-project {
+  min-width: 0;
+  grid-template-columns: 1fr;
+  align-content: start;
+  margin: 0;
+}
+#featured .project-content { padding: 22px 24px; }
+#featured .project-content p,
+#featured .project-content li { font-size: 15px; line-height: 1.7; }
+#featured .project-content h3 { font-size: 22px; margin-block: 8px 12px; }
+#featured .project-media { min-height: 0; padding: 16px; }
+#featured .taskflow-media { min-height: 0; padding: 20px 16px 82px; }
+#featured .taskflow-media .mobile-preview { max-height: 190px; bottom: 12px; }
+#featured .saden-media { padding: 14px; }
+#featured .gallery-main { aspect-ratio: 16 / 9; }
+#featured .gallery-toolbar { padding-block: 5px; }
+#featured .gallery-thumb img { height: 48px; }
+#featured .gallery-hint { margin-top: 5px; }
+#featured .featured-metrics { padding-block: 10px; margin-block: 14px; }
+
+#experience .build-notebook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 22px;
+}
+#experience .build-notebook::before { display: none; }
+#experience .log-entry {
+  min-width: 0;
+  display: block;
+  padding: 20px;
+  border: 1px solid #e4d4dc;
+  border-radius: 7px 11px 8px 6px;
+  background: #fffdfb;
+}
+#experience .log-entry + .log-entry { border-top: 1px solid #e4d4dc; }
+#experience .log-margin { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+#experience .entry-number { font-size: 30px; }
+#experience .log-body h3 { font-size: 21px; }
+#experience .log-organization { font-size: 14px; margin-bottom: 9px; }
+#experience .training-tasks { grid-template-columns: 1fr; gap: 12px; }
+#experience .training-tasks > div { padding-top: 12px; }
+#experience .training-tasks p { font-size: 14px; line-height: 1.7; }
+#experience .build-diagram { gap: 18px; margin-block: 12px; flex-wrap: wrap; }
+#experience .build-diagram span { padding: 5px 10px; }
+#experience .log-result { margin-top: 12px; padding: 9px 11px; font-size: 13px; }
+#experience .log-impact { gap: 18px; margin-block: 12px; }
+#experience .log-impact b { font-size: 22px; }
+
+@media (max-width: 900px) {
+  #featured { grid-template-columns: 1fr; }
+  #featured > .section-heading { grid-column: auto; }
+  #experience .build-notebook { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #featured .project-content { padding: 18px; }
+  #featured .project-media { padding: 12px; }
+  #featured .taskflow-media { padding: 14px 14px 78px; }
+  #experience .build-notebook { padding: 12px; }
+  #experience .log-entry { padding: 17px; }
+  #experience .log-margin { margin-bottom: 9px; }
+}
