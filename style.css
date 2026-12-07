@@ -1816,4 +1816,4 @@ html.intro-pending .intro-splash {
 
 
 /* Daftara artwork: match the portfolio palette and remove the paper rim. */
-.daftara-artwork { padding: 0; background: #eee3f0; }
+.project-card>.daftara-artwork{height:175px;aspect-ratio:auto;padding:0;border-radius:0;background:#eee3f0}.project-card>.daftara-artwork>img{width:100%;height:100%;object-fit:contain;object-position:center}
