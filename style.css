@@ -1825,3 +1825,12 @@ html.intro-pending .intro-splash {
   align-items: flex-start;
   gap: 4px;
 }
+
+
+/* Stack the TaskFlow learning label and description on desktop. */
+#experience .taskflow-sketch .log-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
