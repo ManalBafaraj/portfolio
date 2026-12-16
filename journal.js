@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement,art=$('article'),panel=$('dialog'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let en=false,page=0,cat=0,idx=0,af='ArefRuqaa',ef='Caveat',weight=700,timer,cycle
-try{[af,ef,weight,en]=JSON.parse(localStorage.manalType4)||[af,ef,weight,en]}catch{}
+try{const prefs=JSON.parse(localStorage.manalType4);en=!!(Array.isArray(prefs)?prefs[3]:prefs?.en)}catch{}
 const T=(a,b)=>en?b:a,gh='https://github.com/ManalBafaraj',mail='mailto:manalBafaraj@outlook.com',ln='https://www.linkedin.com/in/manal-bafaraj-799123264'
 const projects=[
 ['سادن','Saden','img/saden-gallery-dashboard.webp',[1,2],'جمع 316 راصدًا ميدانيًا أكثر من 20,000 استبيان عبر سادن.','Saden supported 316 field observers in collecting more than 20,000 surveys.','ساهمت في بناء منصة ويب وجوال وBackend لمعهد أبحاث الحج والعمرة بجامعة أم القرى، تشمل إدارة الفرق والأدوار والصلاحيات، وتحديد المواقع، والعمل دون اتصال ومزامنة الإجابات، ولوحة مركزية لمتابعة النتائج.','I contributed to a web, mobile and backend platform for the Hajj and Umrah Research Institute at Umm Al-Qura University. It supports teams and roles, location tracking, offline survey sync and centralized analytics.','Flutter · NestJS · PostgreSQL · Prisma · RBAC','', '#dcece4'],
@@ -20,7 +20,7 @@ function font(){
 }
 function go(n){
  clearInterval(timer);let prev=$('#orb')?.getBoundingClientRect();page=n;root.lang=en?'en':'ar';root.dir=en?'ltr':'rtl';font()
- $('#lang').textContent=T('EN','عربي');$('#tune span').textContent=T('الخطوط','Fonts')
+ $('#lang').textContent=T('EN','عربي')
  ;['nav','#tabs'].forEach((sel,k)=>{$(sel).innerHTML=tabs().map((name,i)=>`<button data-p="${i}" aria-label="${name}" title="${name}" class="${i===n?'on':''}" style="--tab:${['#d7bde9','#efbc63','#eeafc7','#a6d4cd','#e9c6a9','#c8b8de'][i]}">${k?'0'+(i+1):name}${k&&i===n&&n!==0?'<i id="orb"></i>':''}</button>`).join('')})
  $('#label').textContent='0'+(page+1)+' / '+tabs()[page];$('#number').textContent=`0${page+1} / 06`
  $('#prev').disabled=!n;$('#next').disabled=n===5;$('#prev').textContent=T('→ السابق','← Back');$('#next').textContent=(tabs()[n+1]||'')+T(' ←',' →')
@@ -225,21 +225,15 @@ function tools(){
 function layout(){if(!$('.stage'))return;let w=$('.stage').clientWidth/2-28;all('.token').forEach((b,i)=>{b.style.setProperty('--x',[-1,-.94,-.56,0,.56,.94,1][i]*w+'px');b.style.setProperty('--y',[8,-74,-137,-154,-137,-74,8][i]+'px')})}
 window.addEventListener('resize',layout)
 function contact(){art.innerHTML=`<div class="mid"><h2>${T('لنصنع منتجًا مفيدًا.','Let’s build something useful.')}</h2><a class="envelope" href="${mail}"><span>${T('أهلًا وسهلًا','Say hello!')}</span><i class="flap"></i><img src="img/journal/mark-color.svg" alt=""></a><a class="under" href="${mail}">${mail.slice(7)}</a><div class="center">${link(ln,'LinkedIn')}${link(gh,'GitHub')}</div></div>`}
-function fonts(){
- modal(`<h2>${T('تجربة الخطوط','Try the typefaces')}</h2><div class="choice" dir="rtl">${Object.entries({ArefRuqaa:'Aref Ruqaa',Amiri:'Amiri',Marhey:'Marhey',Tajawal:'Tajawal'}).map(([k,v])=>`<button data-af="${k}" class="${af===k?'on':''}" style="font-family:${k};font-weight:${weight}">دفتر منال<small>${v}</small></button>`).join('')}</div><div class="choice" dir="ltr">${['Caveat','OoohBaby'].map(k=>`<button data-ef="${k}" class="${ef===k?'on':''}" style="font-family:${k};font-weight:${k==='Caveat'?weight:400}">My journal<small>${k==='Caveat'?k:'Oooh Baby'}</small></button>`).join('')}</div>
- <div class="switch"><button data-w="400" class="${weight===400?'on':''}">${T('عادي','Regular')}</button><button data-w="700" class="${weight===700?'on':''}">${T('عريض','Bold')}</button></div>
- <div class="mid"><div style="font:${weight} 31px/1.8 ${af}" dir="rtl">من الفكرة إلى الإطلاق.</div><div style="font:${ef==='Caveat'?weight:400} 32px/1.5 ${ef}" dir="ltr">From idea to launch.</div><small>${T('الوزن يخص العناوين. خط Oooh Baby بوزن واحد.','Weight applies to headings. Oooh Baby has one weight.')}</small><div class="center"><button class="primary" id="done">${T('عرض النتيجة','View result')}</button></div></div>`)
- $('#done').onclick=()=>panel.close()
-}
 $('.x').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel&&e.target.getBoundingClientRect().left>e.clientX)panel.close()}
-$('#tune').setAttribute('aria-label','تجربة الخطوط / Fonts');$('#tune').onclick=fonts;$('#lang').onclick=()=>{en=!en;go(page)}
+$('#lang').onclick=()=>{en=!en;go(page)}
 $('#prev').onclick=()=>go(page-1);$('#next').onclick=()=>go(page+1)
 document.addEventListener('click',e=>{
  let b=e.target.closest('button');if(!b)return;let d=b.dataset
  if(d.p!=null)go(+d.p)
  if(d.work!=null){if(page===0){cat=0;idx=+d.work;go(2)}else detail(projects[d.work])}
  if(d.filter!=null){cat=+d.filter;idx=0;work()}
- if(d.af||d.ef||d.w){af=d.af||af;ef=d.ef||ef;weight=+d.w||weight;font();fonts()}
+
 })
 document.addEventListener('keydown',e=>{const g=$('#sadenGallery'),z=$('#sadenZoomOverlay');if(panel.open&&g&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();g._next(e.key==='ArrowLeft'?-1:1)}if(panel.open&&z&&!z.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();z.hidden=true;return}if(page===2&&!panel.open&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)})
 function splash(){if(reduce)return;root.classList.add('intro-pending','intro-running');clearTimeout(cycle);cycle=setTimeout(()=>root.classList.remove('intro-pending','intro-running'),2950)}
