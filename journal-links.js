@@ -1,0 +1,1 @@
+const sport='https://www.figma.com/proto/WqMyAoa779XMphWz7PuU4P/Go-Sport?page-id=135%3A217&node-id=695-2043&viewport=-162%2C-636%2C0.3&t=XCF8l6p7ZtDINCiP-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=695%3A1815&show-proto-sidebar=1'

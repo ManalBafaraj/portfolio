@@ -50,8 +50,8 @@ Built with **semantic HTML, responsive CSS, and vanilla JavaScript**. No framewo
 
 - **Arabic / English:** language switching with RTL / LTR support and saved preferences.
 - **Responsive:** layouts for mobile, tablet, and desktop.
-- **Accessible:** skip link, visible keyboard focus, descriptive labels, and content that remains available without JavaScript.
-- **Interactive Saden gallery:** thumbnails, enlarged viewing, detail zoom, keyboard controls, and touch swipes.
+- **Accessible:** clearly labeled controls, keyboard-friendly page navigation, and visible focus states.
+- **Interactive Saden gallery:** image thumbnails, full-size viewing, arrow-key navigation, and touch swipes.
 - **Reduced-motion support:** animations respect the visitor's motion preference.
 
 ## Run locally
