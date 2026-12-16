@@ -62,7 +62,7 @@
       if (active) page.removeAttribute("inert"); else page.setAttribute("inert", "");
     });
     const tabRail=document.getElementById("navPanel");
-    if(tabRail)tabRail.style.setProperty("--active-page",pages.indexOf(key));
+    if(tabRail){const index=pages.indexOf(key);const step=matchMedia("(max-width: 900px)").matches?71:81;tabRail.style.setProperty("--indicator-y",(15+index*step)+"px");tabRail.style.setProperty("--indicator-x",(((index+.5)/pages.length)*100)+"%");}
     document.querySelectorAll(".journal-tab").forEach((tab, index) => {
       const active = tab.dataset.journalPage === key;
       if (active) tab.setAttribute("aria-current","page"); else tab.removeAttribute("aria-current");
@@ -114,6 +114,7 @@
       window.setTimeout(()=>document.getElementById(target.id)?.scrollIntoView({behavior:"smooth",block:"center"}),80);
     }
   },true);
+  window.addEventListener("resize",()=>{const rail=document.getElementById("navPanel");if(!rail)return;const index=pages.indexOf(current);const step=matchMedia("(max-width: 900px)").matches?71:81;rail.style.setProperty("--indicator-y",(15+index*step)+"px");rail.style.setProperty("--indicator-x",(((index+.5)/pages.length)*100)+"%");},{passive:true});
   window.addEventListener("popstate",()=>{const key=pages.includes(location.hash.slice(1))?location.hash.slice(1):"home";setPage(key,{hash:false,scroll:false});});
   document.getElementById("journalPrevious")?.addEventListener("click",()=>setPage(pages[Math.max(0,pages.indexOf(current)-1)]));
   document.getElementById("journalNext")?.addEventListener("click",()=>setPage(pages[Math.min(pages.length-1,pages.indexOf(current)+1)]));
