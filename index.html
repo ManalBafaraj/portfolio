@@ -42,9 +42,10 @@
     }
    } catch {}
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Caveat:wght@500;600;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Oooh+Baby&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
   <link as="font" crossorigin="" href="img/fonts/instrument-serif-regular.woff2" rel="preload" type="font/woff2"/>
   <link href="style.css?v=20261208d" rel="stylesheet"/>
+  <link href="journal.css" rel="stylesheet"/>
  </head>
  <body>
   <div aria-hidden="true" class="intro-splash" id="introSplash">
@@ -73,26 +74,7 @@
       Manal Bafaraj
      </span>
     </a>
-    <div class="nav-panel" id="navPanel">
-     <a data-i18n="nav.about" href="#about">
-      عنّي
-     </a>
-     <a data-i18n="nav.featured" href="#featured">
-      أعمال مختارة
-     </a>
-     <a data-i18n="nav.projects" href="#projects">
-      المشاريع
-     </a>
-      <a data-i18n="nav.experience" href="#experience">
-       رحلتي في التطوير
-      </a>
-     <a data-i18n="nav.identity" href="#identity">
-      الأدوات
-     </a>
-     <a data-i18n="nav.contact" href="#contact">
-      تواصل
-     </a>
-    </div>
+
      <div class="nav-actions">
       <button aria-label="افتح قائمة التنقل" aria-controls="navPanel" aria-expanded="false" class="nav-toggle" id="navToggle" type="button">
        <span></span><span></span><span></span>
@@ -102,7 +84,23 @@
    </nav>
   </header>
   <main id="main" tabindex="-1">
-   <section aria-labelledby="heroTitle" class="hero section-grid">
+   <div class="journal-layout">
+    <nav aria-label="التنقل بين صفحات الدفتر" class="journal-tabs" id="navPanel" data-journal-copy-aria="tabs.label">
+     <a class="journal-tab" data-journal-page="home" href="#home"><span class="tab-number">01</span><span data-journal-copy="tab.home">الرئيسية</span></a>
+     <a class="journal-tab" data-journal-page="about" href="#about"><span class="tab-number">02</span><span data-journal-copy="tab.about">عنّي</span></a>
+     <a class="journal-tab" data-journal-page="projects" href="#featured"><span class="tab-number">03</span><span data-journal-copy="tab.projects">أعمالي</span></a>
+     <a class="journal-tab" data-journal-page="experience" href="#experience"><span class="tab-number">04</span><span data-journal-copy="tab.experience">رحلتي</span></a>
+     <a class="journal-tab" data-journal-page="tools" href="#identity"><span class="tab-number">05</span><span data-journal-copy="tab.tools">أدواتي</span></a>
+     <a class="journal-tab" data-journal-page="contact" href="#contact"><span class="tab-number">06</span><span data-journal-copy="tab.contact">تواصل</span></a>
+    </nav>
+    <div class="journal-book" id="journalBook">
+     <div aria-hidden="true" class="journal-cover-edge"></div>
+     <div class="journal-book-meta"><span class="journal-title" data-journal-copy="book.title">Manal’s Journal · 2026</span><span class="journal-page-count"><b id="journalPageNumber">01</b><span data-journal-copy="book.of">من 06</span></span></div>
+     <div aria-hidden="true" class="journal-rings"><i></i><i></i><i></i><i></i><i></i></div>
+     <div class="journal-paper">
+      <div class="journal-pages" id="journalPages">
+   <div class="journal-page" data-journal-page="home" id="journal-page-home">
+   <section aria-labelledby="heroTitle" class="hero section-grid" id="home">
     <div class="hero-copy">
      <p class="hero-hello" data-motion-repeat>
       <span data-i18n="hero.hello">مرحبًا، أنا منال</span>
@@ -152,6 +150,10 @@
       </span>
       <img alt="لوحة سادن لإدارة بيانات الدراسات الميدانية" class="" data-i18n-alt="alt.saden" decoding="async" height="634" src="img/saden-dashboard.webp" width="1200"/>
      </a>
+     <a class="hero-preview daftara-preview" href="#daftara" aria-label="معاينة تطبيق دفترة">
+      <span class="window-caption">Daftara</span>
+      <img alt="معاينة شاشات تطبيق دفترة" data-journal-alt="folder.daftaraAlt" decoding="async" height="941" loading="lazy" src="img/daftara-showcase-unified.webp" width="1672"/>
+     </a>
      <span class="hero-stamp">
       <span data-i18n="hero.signatureFirst">أبني بعناية،</span>
       <span data-i18n="hero.signatureSecond">من الفكرة إلى الأثر.</span>
@@ -189,6 +191,16 @@
      ↳
     </span>
    </div>
+    <div class="project-folder-shelf">
+     <div class="folder-shelf-heading"><span class="journal-hand" data-journal-copy="folder.hint">حرّك المؤشر واختر ملفًا</span><span class="folder-shelf-rule" aria-hidden="true"></span></div>
+     <div class="project-folders">
+      <a class="project-folder folder-saden" href="#saden"><span class="project-folder-tab">Saden</span><img alt="لوحة سادن" data-journal-alt="folder.sadenAlt" loading="lazy" src="img/saden-dashboard.webp"><span data-journal-copy="folder.open">اكتشف المشروع</span></a>
+      <a class="project-folder folder-taskflow" href="#taskflow"><span class="project-folder-tab">TaskFlow</span><img alt="لوحة TaskFlow" data-journal-alt="folder.taskflowAlt" loading="lazy" src="img/taskflow-desktop.webp"><span data-journal-copy="folder.open">اكتشف المشروع</span></a>
+      <a class="project-folder folder-daftara" href="#daftara"><span class="project-folder-tab">Daftara</span><img alt="شاشات دفترة" data-journal-alt="folder.daftaraAlt" loading="lazy" src="img/daftara-showcase-unified.webp"><span data-journal-copy="folder.open">اكتشف المشروع</span></a>
+     </div>
+    </div>
+   </div>
+   <div class="journal-page" data-journal-page="about" id="journal-page-about">
    <section aria-labelledby="aboutTitle" class="section-block notebook-about" id="about">
     <div class="section-heading reveal">
      <div class="about-eyebrow-wrap" data-motion-repeat>
@@ -199,6 +211,11 @@
      </div>
       <h2 id="aboutTitle"><span data-i18n="about.titleBefore">أفهم، أصمّم، </span><span class="heading-highlight" data-i18n="about.titleHighlight">وأبني</span><span data-i18n="about.titleAfter">.</span></h2>
     </div>
+    <aside class="about-note reveal">
+     <span class="about-note-label" data-journal-copy="about.noteLabel">ملاحظة شخصية</span>
+     <p data-journal-copy="about.note">أنا منال، مهندسة برمجيات Full-Stack وخريجة علوم الحاسب من جامعة أم القرى. أحب تحويل الاحتياج إلى تجربة واضحة ومنتج رقمي متكامل.</p>
+     <span class="about-signature">Manal</span>
+    </aside>
     <div class="about-layout reveal">
      <div aria-label="Product-building sketches" class="about-sketches" data-i18n-aria="about.sketches" data-motion-repeat>
       <article class="about-sketch">
@@ -253,6 +270,8 @@
      </div>
     </div>
    </section>
+   </div>
+   <div class="journal-page" data-journal-page="projects" id="journal-page-projects">
    <section aria-labelledby="featuredTitle" class="section-block featured-section" id="featured">
     <div class="section-heading reveal">
      <p class="eyebrow" data-i18n="featured.eyebrow">
@@ -262,7 +281,7 @@
       مشاريع بُنيت للاستخدام الفعلي.
      </h2>
     </div>
-    <article class="featured-project taskflow-project" id="taskflow">
+    <article class="featured-project taskflow-project project-item" data-project-item data-project-kinds="web api" id="taskflow">
      <div class="project-media taskflow-media">
       <img alt="لوحة TaskFlow للمهام والأولويات على الحاسوب" class="" data-i18n-alt="alt.taskflow" decoding="async" height="900" loading="lazy" src="img/taskflow-desktop.webp" width="1440"/>
       <img alt="لوحة TaskFlow المتجاوبة على الهاتف" class="mobile-preview" data-i18n-alt="alt.mobile" decoding="async" height="844" loading="lazy" src="img/taskflow-mobile.webp" width="390"/>
@@ -324,7 +343,7 @@
       </div>
      </div>
     </article>
-    <article class="featured-project saden-project" id="saden">
+    <article class="featured-project saden-project project-item" data-project-item data-project-kinds="web mobile" id="saden">
      <div class="project-media saden-media">
       <div aria-label="معرض واجهات سادن" class="saden-gallery" data-i18n-aria="gallery.label">
        <a aria-label="تكبير الصورة الحالية" class="gallery-main" data-i18n-aria="gallery.open" href="img/saden-gallery-dashboard.webp">
@@ -434,8 +453,22 @@
       تجارب أخرى، ومشكلات مختلفة.
      </h2>
     </div>
+    <div class="project-filters" role="group" aria-label="تصفية المشاريع" data-journal-copy-aria="projects.filters">
+     <button class="project-filter is-active" data-project-filter="all" type="button" aria-pressed="true" data-journal-copy="filter.all">الكل</button>
+     <button class="project-filter" data-project-filter="web" type="button" aria-pressed="false" data-journal-copy="filter.web">تطوير الويب</button>
+     <button class="project-filter" data-project-filter="mobile" type="button" aria-pressed="false" data-journal-copy="filter.mobile">تطبيقات الجوال</button>
+     <button class="project-filter" data-project-filter="data" type="button" aria-pressed="false" data-journal-copy="filter.data">الذكاء الاصطناعي والبيانات</button>
+     <button class="project-filter" data-project-filter="ux" type="button" aria-pressed="false" data-journal-copy="filter.ux">UI/UX</button>
+     <button class="project-filter" data-project-filter="api" type="button" aria-pressed="false" data-journal-copy="filter.api">الخلفية وواجهات API</button>
+    </div>
+    <div class="project-coverflow" aria-label="معاينة المشاريع" data-journal-copy-aria="projects.coverflow">
+     <button class="coverflow-arrow coverflow-prev" type="button" aria-label="المشروع السابق" data-journal-copy-aria="projects.prev">‹</button>
+     <div aria-live="polite" class="coverflow-stage" id="coverflowStage"></div>
+     <button class="coverflow-arrow coverflow-next" type="button" aria-label="المشروع التالي" data-journal-copy-aria="projects.next">›</button>
+     <div aria-hidden="true" class="coverflow-count"><span id="coverflowCurrent">01</span><i></i><span id="coverflowTotal">08</span></div>
+    </div>
     <div class="project-grid">
-     <article class="project-card research-card reveal">
+     <article class="project-card research-card reveal project-item" data-project-item data-project-kinds="data" id="emotion-project">
       <img alt="تصنيف المشاعر من الصوت" data-i18n-alt="alt.emotion" height="675" loading="lazy" src="img/Emotion_no_bg.webp" width="1200">
        <div>
         <span class="project-type" data-i18n="projects.aiType">
@@ -459,7 +492,7 @@
        </div>
 
      </article>
-     <article class="project-card reveal">
+     <article class="project-card reveal project-item" data-project-item data-project-kinds="data" id="brute-dashboard">
       <img alt="لوحة تحليل محاولات الدخول" data-i18n-alt="alt.brute" height="629" loading="lazy" src="img/BruteForce.webp" width="1200">
        <div>
         <span class="project-type" data-i18n="projects.bruteType">
@@ -481,7 +514,7 @@
        </div>
 
      </article>
-     <article class="project-card reveal">
+     <article class="project-card reveal project-item" data-project-item data-project-kinds="web" id="exam-project">
       <img alt="واجهة نظام إدارة الاختبارات" data-i18n-alt="alt.exam" height="675" loading="lazy" src="img/exam-start-laptop.webp" width="1200">
        <div>
         <span class="project-type" data-i18n="projects.examType">
@@ -499,7 +532,7 @@
        </div>
 
      </article>
-     <article class="project-card reveal">
+     <article class="project-card reveal project-item" data-project-item data-project-kinds="web" id="anime-project">
       <img alt="واجهة تصفح AnimeGo" data-i18n-alt="alt.anime" height="675" loading="lazy" src="img/animego-list-laptop.webp" width="1200">
        <div>
         <span class="project-type" data-i18n="projects.animeType">
@@ -517,8 +550,8 @@
        </div>
 
      </article>
-     <article class="project-card reveal daftara-card"><div class="daftara-artwork" aria-label="واجهات تطبيق دفترة وشعاره"><img src="img/daftara-showcase-unified.webp" alt="معاينة شاشات تطبيق دفترة وشعاره" width="1672" height="941" loading="lazy"></div><div class="daftara-copy"><span class="project-type" data-i18n="projects.daftaraType">تطبيق وصفات عربي</span><h3 data-i18n="projects.daftaraTitle">دفترة</h3><p data-i18n="projects.daftaraText">تطبيق عربي لرقمنة الوصفات المكتوبة بخط اليد عبر OCR، مع مراجعة النص قبل حفظه والبحث في الوصفات المحفوظة.</p><p class="research-meta" data-i18n="projects.daftaraTech">React Native · Expo · Supabase · Azure AI Document Intelligence</p><a class="project-link" data-i18n="projects.daftaraLink" href="https://daftara-theta.vercel.app/" rel="noopener noreferrer" target="_blank">تجربة التطبيق</a></div></article>
-     <article class="project-card gosport-card reveal">
+     <article class="project-card reveal daftara-card project-item" data-project-item data-project-kinds="mobile ux" id="daftara"><div class="daftara-artwork" aria-label="واجهات تطبيق دفترة وشعاره"><img src="img/daftara-showcase-unified.webp" alt="معاينة شاشات تطبيق دفترة وشعاره" width="1672" height="941" loading="lazy"></div><div class="daftara-copy"><span class="project-type" data-i18n="projects.daftaraType">تطبيق وصفات عربي</span><h3 data-i18n="projects.daftaraTitle">دفترة</h3><p data-i18n="projects.daftaraText">تطبيق عربي لرقمنة الوصفات المكتوبة بخط اليد عبر OCR، مع مراجعة النص قبل حفظه والبحث في الوصفات المحفوظة.</p><p class="research-meta" data-i18n="projects.daftaraTech">React Native · Expo · Supabase · Azure AI Document Intelligence</p><a class="project-link" data-i18n="projects.daftaraLink" href="https://daftara-theta.vercel.app/" rel="noopener noreferrer" target="_blank">تجربة التطبيق</a></div></article>
+     <article class="project-card gosport-card reveal project-item" data-project-item data-project-kinds="ux" id="gosport-project">
       <img alt="تصميم واجهات تطبيق GoSport" data-i18n-alt="alt.sport" height="675" loading="lazy" src="img/go_sport(2).webp" width="1200"/>
       <div>
        <span class="project-type" data-i18n="projects.designType">
@@ -535,8 +568,14 @@
        </a>
       </div>
      </article>
+     <article class="project-card project-item api-project-card" data-project-item data-project-kinds="api" id="task-api">
+      <div class="api-project-art" aria-hidden="true"><span>Task API</span><i></i><i></i><i></i></div>
+      <div><span class="project-type" data-journal-copy="api.type">Backend & APIs</span><h3 data-journal-copy="api.title">Task Management REST API</h3><p data-journal-copy="api.description">REST API لإدارة المهام، بُنيت خلال تدريب AppRo8.</p><p class="research-meta">Node.js · Express · MongoDB · JWT · Swagger/OpenAPI</p><a class="project-link" href="https://github.com/ManalBafaraj/task-api" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+     </article>
     </div>
    </section>
+   </div>
+   <div class="journal-page" data-journal-page="experience" id="journal-page-experience">
    <section aria-labelledby="experienceTitle" class="section-block build-log-section" id="experience">
     <div class="section-heading reveal journey-heading">
      <p class="eyebrow" data-i18n="experience.eyebrow">
@@ -754,6 +793,8 @@
      </article>
     </div>
    </section>
+   </div>
+   <div class="journal-page" data-journal-page="tools" id="journal-page-tools">
    <section aria-labelledby="identityTitle" class="section-block identity-section" id="identity">
     <div class="section-heading reveal">
      <p class="eyebrow" data-i18n="identity.eyebrow">
@@ -762,6 +803,16 @@
      <h2 data-i18n="identity.title" id="identityTitle">
       أدوات استخدمها لبناء المنتج كاملًا.
      </h2>
+    </div>
+    <div class="toolbox-stage" id="toolboxStage" data-motion-once>
+     <div class="toolbox-scene">
+      <button aria-expanded="false" aria-controls="toolboxIcons" class="toolbox-case" id="toolboxToggle" type="button">
+       <span class="toolbox-lid" aria-hidden="true"></span><span class="toolbox-lock" aria-hidden="true"></span>
+       <span class="toolbox-title">Manal’s tools</span><span class="toolbox-hint" data-journal-copy="toolbox.tap">اضغط لفتح الصندوق</span>
+      </button>
+      <div aria-label="أدوات وتقنيات" class="toolbox-icons" id="toolboxIcons" data-journal-copy-aria="toolbox.label"></div>
+     </div>
+     <div aria-live="polite" class="toolbox-detail" id="toolboxDetail"><span data-journal-copy="toolbox.choose">اختر أداة لقراءة ملاحظة قصيرة عنها.</span></div>
     </div>
     <div class="stack-grid" data-motion-once>
      <svg aria-hidden="true" class="stack-map-trail" focusable="false" viewBox="0 0 1000 760" preserveAspectRatio="none"><path class="stack-trail-path" pathLength="1" d="M805 120C740 150 720 190 665 210S555 235 500 275C440 320 355 330 285 375S340 430 425 452C520 475 675 470 760 525"/></svg>
@@ -850,6 +901,8 @@
      </article>
     </div>
    </section>
+   </div>
+   <div class="journal-page" data-journal-page="contact" id="journal-page-contact">
    <section aria-labelledby="contactTitle" class="section-block contact-section" id="contact">
     <div class="contact-panel reveal">
      <div class="contact-copy">
@@ -886,7 +939,9 @@
       </a>
      </div>
      </div>
-     <aside class="contact-identity" aria-labelledby="contactIdentityName">
+     <div class="contact-envelope" data-motion-once>
+      <div class="envelope-back" aria-hidden="true"></div>
+      <aside class="contact-identity" aria-labelledby="contactIdentityName">
       <div class="contact-identity-copy">
        <h3 id="contactIdentityName" data-i18n="contact.identityName">منال بافرج</h3>
        <p class="contact-identity-role" data-i18n="contact.identityRole">مهندسة برمجيات Full‑Stack</p>
@@ -902,8 +957,21 @@
        <circle cx="32" cy="32" r="3.15" fill="#EFBC63"/>
       </svg>
      </aside>
+      <div class="envelope-front" aria-hidden="true"></div>
+      <span class="envelope-seal" aria-hidden="true"><img alt="" src="img/identity/mark-color.svg" width="34" height="34"></span>
+     </div>
     </div>
    </section>
+   </div><!-- contact journal page -->
+      </div><!-- journal pages -->
+      <div class="journal-page-controls">
+       <button class="journal-page-button" id="journalPrevious" type="button"><span aria-hidden="true">‹</span><span data-journal-copy="page.previous">الصفحة السابقة</span></button>
+       <div aria-hidden="true" class="journal-page-dots" id="journalPageDots"></div>
+       <button class="journal-page-button" id="journalNext" type="button"><span data-journal-copy="page.next">الصفحة التالية</span><span aria-hidden="true">‹</span></button>
+      </div>
+     </div>
+    </div>
+   </div>
   </main>
   <footer class="site-footer">
    <a data-i18n="footer.top" href="#top">
@@ -939,5 +1007,8 @@
   </dialog>
   <script src="script.js">
   </script>
+  <script src="journal.js" defer></script>
+  <div aria-hidden="true" class="journal-cursor" id="journalCursor"></div>
+  <div aria-hidden="true" class="journal-ripples" id="journalRipples"></div>
  </body>
 </html>
