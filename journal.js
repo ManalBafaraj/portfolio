@@ -222,7 +222,7 @@ function tools(){
  all('.token').forEach((b,i)=>b.onclick=()=>{all('.token').forEach(a=>a.classList.toggle('on',a===b));let [name,,,tech,id]=skills[i];tech+=['',' · HTML · CSS · JavaScript · Bootstrap',' · React Native · Expo',' · PHP · Bun',' · MySQL · Supabase',' · Pandas · Streamlit · Azure AI · C++ · Java',''][i];info.innerHTML=`<b>${name}</b><div dir="ltr">${tech}</div><button class="thumb" data-work="${id}">${title(projects[id])} ↗</button>`})
 
 }
-function layout(){if(!$('.stage'))return;let w=$('.stage').clientWidth/2-28;all('.token').forEach((b,i)=>{b.style.setProperty('--x',[-1,-.94,-.56,0,.56,.94,1][i]*w+'px');b.style.setProperty('--y',[8,-74,-137,-154,-137,-74,8][i]+'px')})}
+function layout(){const stage=$('.stage');if(!stage)return;let w=stage.clientWidth/2-28,yscale=innerWidth>730?Math.min(1,stage.clientHeight/285):1;all('.token').forEach((b,i)=>{b.style.setProperty('--x',[-1,-.94,-.56,0,.56,.94,1][i]*w+'px');b.style.setProperty('--y',[8,-74,-137,-154,-137,-74,8][i]*yscale+'px')})}
 window.addEventListener('resize',layout)
 function contact(){art.innerHTML=`<div class="mid"><h2>${T('لنصنع منتجًا مفيدًا.','Let’s build something useful.')}</h2><a class="envelope" href="${mail}"><span>${T('أهلًا وسهلًا','Say hello!')}</span><i class="flap"></i><img src="img/journal/mark-color.svg" alt=""></a><a class="under" href="${mail}">${mail.slice(7)}</a><div class="center">${link(ln,'LinkedIn')}${link(gh,'GitHub')}</div></div>`}
 $('.x').onclick=()=>panel.close();panel.onclick=e=>{if(e.target===panel&&e.target.getBoundingClientRect().left>e.clientX)panel.close()}
