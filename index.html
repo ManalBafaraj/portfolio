@@ -44,7 +44,7 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
   <link as="font" crossorigin="" href="img/fonts/instrument-serif-regular.woff2" rel="preload" type="font/woff2"/>
-  <link href="style.css?v=20261208d" rel="stylesheet"/>
+  <link href="style.css?v=20261217a" rel="stylesheet"/>
  </head>
  <body>
   <div aria-hidden="true" class="intro-splash" id="introSplash">
@@ -760,94 +760,47 @@
       أدواتي التقنية
      </p>
      <h2 data-i18n="identity.title" id="identityTitle">
-      أدوات استخدمها لبناء المنتج كاملًا.
+      أدوات أستخدمها في مشاريعي.
      </h2>
     </div>
-    <div class="stack-grid" data-motion-once>
-     <svg aria-hidden="true" class="stack-map-trail" focusable="false" viewBox="0 0 1000 760" preserveAspectRatio="none"><path class="stack-trail-path" pathLength="1" d="M805 120C740 150 720 190 665 210S555 235 500 275C440 320 355 330 285 375S340 430 425 452C520 475 675 470 760 525"/></svg>
-     <article class="stack-card stack-card-design">
-      <div class="stack-phase"><span class="stack-phase-count" dir="ltr">01 /</span><span data-i18n="stack.phaseStart">أبدأ هنا</span></div>
-      <h3 data-i18n="stack.design">المنتج والتصميم</h3>
-      <p class="stack-description" data-i18n="stack.designDesc">أحدد الاحتياج وأصمم الفكرة الأولى.</p>
-      <ul class="stack-tools" dir="ltr"><li data-tech-icon="figma">Figma</li></ul>
-     </article>
-     <article class="stack-card stack-card-frontend">
-      <div class="stack-phase"><span class="stack-phase-count" dir="ltr">02 /</span><span data-i18n="stack.phaseInterface">أبني الواجهة</span></div>
-      <h3 data-i18n="stack.frontend">الواجهات</h3>
-      <p class="stack-description" data-i18n="stack.frontendDesc">أحوّل التصميم إلى واجهة متفاعلة.</p>
-      <ul class="stack-tools" dir="ltr">
-       <li data-tech-icon="react">React 19</li>
-       <li data-tech-icon="flutter">Flutter</li>
-       <li data-tech-icon="typescript">TypeScript</li>
-       <li data-tech-icon="javascript">JavaScript</li>
-       <li class="tech-family" data-tech-icon="tanstack"><span class="tech-name">TanStack</span><span class="tech-detail" dir="ltr">Start / Router / Query</span></li>
-       <li data-tech-icon="html5">HTML</li>
-       <li data-tech-icon="css3">CSS</li>
-       <li data-tech-icon="tailwindcss">Tailwind CSS</li>
-       <li data-tech-icon="bootstrap">Bootstrap</li>
-       <li data-tech-icon="radixui">Radix UI</li>
+    <div class="tool-list">
+     <div class="tool-row">
+      <h3 data-i18n="stack.frontend" id="tools-frontend">واجهات الويب</h3>
+      <ul class="tool-items" aria-labelledby="tools-frontend">
+       <li dir="ltr" data-tech-icon="react">React</li>
+       <li dir="ltr" data-tech-icon="typescript">TypeScript</li>
+       <li dir="ltr" data-tech-icon="tailwindcss">Tailwind CSS</li>
       </ul>
-     </article>
-     <article class="stack-card stack-card-backend">
-      <div class="stack-phase"><span class="stack-phase-count" dir="ltr">03 /</span><span data-i18n="stack.phaseConnect">أوصل النظام</span></div>
-      <h3 data-i18n="stack.backend">الخلفية والبيانات</h3>
-      <p class="stack-description" data-i18n="stack.backendDesc">أوصل الواجهة بالخدمات وقواعد البيانات.</p>
-      <ul class="stack-tools" dir="ltr">
-       <li data-tech-icon="nodedotjs">Node.js</li>
-       <li data-tech-icon="express">Express.js</li>
-       <li data-tech-icon="nestjs">NestJS</li>
-       <li data-tech-icon="php">PHP</li>
-       <li data-tech-icon="jsonwebtokens"><span data-i18n="stack.jwt" dir="auto">مصادقة JWT</span></li>
-       <li data-tech-icon="swagger">Swagger / OpenAPI</li>
-       <li data-tech-icon="mongodb">MongoDB</li>
-       <li data-tech-icon="mongoosedotws">Mongoose</li>
-       <li data-tech-icon="postgresql">PostgreSQL</li>
-       <li data-tech-icon="mysql">MySQL</li>
-       <li data-tech-icon="bun">Bun</li>
+     </div>
+     <div class="tool-row">
+      <h3 data-i18n="stack.backend" id="tools-backend">الخلفية والبيانات</h3>
+      <ul class="tool-items" aria-labelledby="tools-backend">
+       <li dir="ltr" data-tech-icon="nodedotjs">Node.js</li>
+       <li dir="ltr" data-tech-icon="express">Express.js</li>
+       <li dir="ltr" data-tech-icon="nestjs">NestJS</li>
+       <li dir="ltr" data-tech-icon="postgresql">PostgreSQL</li>
+       <li dir="ltr" data-tech-icon="mongodb">MongoDB</li>
       </ul>
-     </article>
-     <article class="stack-card stack-card-data">
-      <div class="stack-phase"><span class="stack-phase-count" dir="ltr">04 /</span><span data-i18n="stack.phaseUnderstand">أفهم البيانات</span></div>
-      <h3 data-i18n="stack.data">البرمجة والتحليل</h3>
-      <p class="stack-description" data-i18n="stack.dataDesc">أحلل البيانات وأبني النماذج.</p>
-      <ul class="stack-tools" dir="ltr">
-       <li data-tech-icon="python">Python</li>
-       <li data-tech-icon="pandas">Pandas</li>
-       <li data-tech-icon="tensorflow">TensorFlow</li>
-       <li data-tech-icon="keras">Keras</li>
-       <li data-tech-icon="streamlit">Streamlit</li>
-       <li data-tech-icon="cplusplus">C++</li>
-       <li data-tech-icon="java">Java</li>
+     </div>
+     <div class="tool-row">
+      <h3 data-i18n="stack.mobile" id="tools-mobile">تطبيقات الجوال</h3>
+      <ul class="tool-items" aria-labelledby="tools-mobile">
+       <li dir="ltr" data-tech-icon="flutter">Flutter</li>
       </ul>
-     </article>
-     <article class="stack-card stack-card-testing">
-      <div class="stack-phase"><span class="stack-phase-count" dir="ltr">05 /</span><span data-i18n="stack.phaseShip">أختبر وأنشر</span></div>
-      <h3 data-i18n="stack.testing">الاختبار والنشر</h3>
-      <p class="stack-description" data-i18n="stack.testingDesc">أفحص التغييرات وأجهزها للنشر.</p>
-      <ul class="stack-tools" dir="ltr">
-       <li data-tech-icon="vitest">Vitest</li>
-       <li data-tech-icon="git">Git</li>
-       <li data-tech-icon="github">GitHub</li>
-       <li data-tech-icon="vercel">Vercel</li>
-       <li data-tech-icon="render">Render</li>
+     </div>
+     <div class="tool-row">
+      <h3 data-i18n="stack.design" id="tools-design">التصميم</h3>
+      <ul class="tool-items" aria-labelledby="tools-design">
+       <li dir="ltr" data-tech-icon="figma">Figma</li>
       </ul>
-     </article>
-     <article class="stack-card stack-card-practices">
-      <div class="stack-phase"><span class="stack-phase-note" data-i18n="stack.practiceEyebrow">ملاحظة على الهامش</span></div>
-      <h3 data-i18n="stack.howWork">كيف أعمل</h3>
-      <p class="stack-description" data-i18n="stack.practiceDesc">ممارسات عملية ترافقني خلال بناء المنتج.</p>
-      <ul class="practice-chips">
-       <li data-i18n="practice.uiux">UI/UX</li>
-       <li data-i18n="practice.prototyping">النمذجة الأولية</li>
-       <li data-i18n="practice.responsiveDesign">تصميم متجاوب</li>
-       <li data-i18n="practice.userCentered">تصميم متمحور حول المستخدم</li>
-       <li data-i18n="practice.apiTesting">اختبار واجهات API</li>
-       <li data-i18n="practice.typeSafety">سلامة الأنواع</li>
-       <li data-i18n="practice.accessibility">إمكانية الوصول</li>
-       <li data-i18n="practice.databaseDesign">تصميم قواعد البيانات</li>
-       <li data-i18n="practice.restApis">واجهات REST</li>
+     </div>
+     <div class="tool-row">
+      <h3 data-i18n="stack.delivery" id="tools-delivery">الاختبار والنشر</h3>
+      <ul class="tool-items" aria-labelledby="tools-delivery">
+       <li dir="ltr" data-tech-icon="git">Git</li>
+       <li dir="ltr" data-tech-icon="vercel">Vercel</li>
       </ul>
-     </article>
+     </div>
     </div>
    </section>
    <section aria-labelledby="contactTitle" class="section-block contact-section" id="contact">
@@ -937,7 +890,7 @@
     </button>
    </div>
   </dialog>
-  <script src="script.js">
+  <script src="script.js?v=20261217a">
   </script>
  </body>
 </html>
