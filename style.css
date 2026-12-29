@@ -1977,4 +1977,4 @@ html.intro-pending .intro-splash {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .project-grid > .project-card.melora-card { order: -2; }
-.project-grid > .project-card.melora-card > img { object-fit: contain; background: #24140F; }
+.project-grid > .project-card.melora-card > img { object-fit: cover; object-position: center; background: #24140F; }
