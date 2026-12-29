@@ -1451,12 +1451,13 @@ html[lang="ar"] .practice-list { direction: rtl; }
 
 .tool-list {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px clamp(12px, 1.6vw, 20px);
 }
 .tool-row {
   position: relative;
-  grid-column: span 2;
+  grid-column: auto;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -1483,9 +1484,6 @@ html[lang="ar"] .practice-list { direction: rtl; }
   background: #e2c5e3b3;
   border-color: #bd91be48;
   transform: rotate(4deg);
-}
-.tool-row:nth-child(-n + 2) {
-  grid-column: span 3;
 }
 .tool-row h3 {
   margin: 0;
@@ -1536,6 +1534,10 @@ html[lang="ar"] .practice-list { direction: rtl; }
   border-radius: 6px;
   background-color: var(--tech-tile, #f1e8f4);
 }
+.project-context { display: block; margin-block-end: 3px; }
+.tool-items li.tech-long { display: grid; grid-template-columns: 24px minmax(0, 1fr); flex: 0 1 100%; width: 100%; min-width: 0; max-width: 100%; }
+.tool-items li.tech-long .tool-name { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.saden-contribution { margin-block: 14px 4px; }
 .tool-items .tech-logo {
   display: block;
   width: 14px;
@@ -1543,12 +1545,6 @@ html[lang="ar"] .practice-list { direction: rtl; }
   background-color: var(--tech-mark-ink, #6a3a91);
   -webkit-mask: var(--tech-logo) center / contain no-repeat;
   mask: var(--tech-logo) center / contain no-repeat;
-}
-@media (min-width: 1100px) {
-  .tool-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .tool-row { grid-column: span 4; }
-  .tool-row:first-child { grid-column: span 5; }
-  .tool-row:nth-child(2) { grid-column: span 7; }
 }
 @media (max-width: 650px) {
   .tool-list { grid-template-columns: minmax(0, 1fr); }

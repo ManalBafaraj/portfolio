@@ -15,3 +15,5 @@ marks remain the property of their respective owners; their use does not imply
 endorsement. Icons are displayed at a consistent size without distortion.
 Their original SVG paths are locally masked and tinted with the portfolio's
 mauve and gold palette. Refer to each brand's current guidelines where applicable.
+
+Additional toolkit marks are stored locally: Next.js, GSAP, WebGL, Framer, Supabase, Prisma, Dart, Expo, and Postman from Simple Icons v16.0.0; Canva, Playwright, and Azure from Devicon v2.17.0.
