@@ -1955,11 +1955,11 @@ html.intro-pending .intro-splash {
   pointer-events: none;
   content: "";
 }
-.project-grid > .project-card:nth-child(even) {
+.project-grid > .project-card:nth-child(even of .project-card:not(.melora-card)) {
   --paper-mark: #d9b8dfb3;
   background: #fdf7fc;
 }
-.project-grid > .project-card:nth-child(even)::before {
+.project-grid > .project-card:nth-child(even of .project-card:not(.melora-card))::before {
   inset-inline-start: auto;
   inset-inline-end: 21px;
   transform: rotate(4deg);
@@ -1980,3 +1980,5 @@ html.intro-pending .intro-splash {
 @media (min-width: 651px) and (max-width: 1050px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.project-grid > .project-card.melora-card { order: -2; }
+.project-grid > .project-card.melora-card > img { object-fit: contain; background: #24140F; }
